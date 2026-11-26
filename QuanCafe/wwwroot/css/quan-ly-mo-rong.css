@@ -1,0 +1,121 @@
+/* =========================================================
+   quan-ly-mo-rong.css — 4 mục mới ở "Các tác vụ khác": Quảng cáo, Combo, Kho, Duyệt món tùy thích
+   Dùng lại .modal-nen / .modal / .nut-chan... của dashboard.css.
+   ========================================================= */
+
+#modal-qc [hidden],
+#modal-combo [hidden],
+#modal-so-quy [hidden],
+#modal-duyet [hidden] { display: none !important; }
+
+.modal--rong { width: min(640px, 100%); }
+
+/* Số thông báo trên nút (ví dụ số món đang chờ duyệt) */
+.nut-tac-vu__so {
+  margin-left: auto;
+  min-width: 24px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #e5484d;
+  color: #fff;
+  font-size: .8125rem;
+  font-weight: 800;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.mr-goi-y { margin: 0 0 14px; color: var(--chu-phu); font-size: .875rem; line-height: 1.55; }
+.mr-nhan { display: block; margin: 14px 0 6px; color: var(--chu-phu); font-size: .8125rem; font-weight: 700; }
+.mr-o {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid var(--vien);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--navy);
+  font: inherit;
+  font-size: .9375rem;
+}
+.mr-o:focus { outline: 2px solid var(--tim); outline-offset: 1px; }
+.mr-o--nho { width: auto; padding: 8px 12px; }
+.mr-ghi-chu { margin: 8px 0 0; color: var(--chu-phu); font-size: .8125rem; }
+.mr-loi { margin: 12px 0 0; color: var(--do); font-size: .8125rem; font-weight: 600; }
+.mr-tick { display: flex; align-items: center; gap: 8px; margin-top: 16px; font-size: .9375rem; font-weight: 600; }
+
+/* ---------- Quảng cáo ---------- */
+.mr-qc-xem {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 2px dashed var(--vien);
+  border-radius: 14px;
+  background: var(--xam-nhat);
+  color: var(--chu-phu);
+  text-align: center;
+  cursor: pointer;
+}
+.mr-qc-xem:hover { border-color: var(--tim); }
+.mr-qc-xem img { width: 100%; height: 100%; object-fit: cover; }
+.mr-qc-xem small { color: #9499B5; }
+
+/* ---------- Combo ---------- */
+.mr-combo-the {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+  padding: 10px;
+  margin-bottom: 10px;
+  border: 1px solid var(--vien);
+  border-radius: 14px;
+}
+.mr-thumb { width: 84px; aspect-ratio: 4 / 3; border-radius: 10px; background: var(--xam-nhat); object-fit: cover; }
+.mr-combo-the__ten { font-weight: 800; }
+.mr-combo-the__mon { color: var(--chu-phu); font-size: .8125rem; }
+.mr-combo-the__gia { color: var(--navy); font-weight: 800; }
+.mr-combo-the__gia s { margin-left: 6px; color: #9499B5; font-weight: 500; font-size: .8125rem; }
+.mr-nhan-tat { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 999px; background: #eceef7; color: var(--chu-phu); font-size: .6875rem; font-weight: 700; }
+.mr-hang-nut { display: flex; flex-direction: column; gap: 6px; }
+
+.mr-ds-mon { max-height: 260px; overflow: auto; border: 1px solid var(--vien); border-radius: 12px; }
+.mr-mon { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 8px 12px; border-bottom: 1px solid var(--vien); }
+.mr-mon:last-child { border-bottom: 0; }
+.mr-mon--chon { background: #f4f1fb; }
+.mr-mon__ten { font-weight: 600; font-size: .9375rem; }
+.mr-mon__gia { color: var(--chu-phu); font-size: .8125rem; }
+.mr-sl { display: inline-flex; align-items: center; gap: 6px; }
+.mr-sl button { width: 30px; height: 30px; border: 1px solid var(--vien); border-radius: 50%; background: #fff; color: var(--navy); font-size: 1.1rem; line-height: 1; cursor: pointer; }
+.mr-sl span { min-width: 20px; text-align: center; font-weight: 800; }
+
+.mr-combo-anh { display: flex; align-items: center; gap: 14px; }
+.mr-combo-anh img { width: 120px; aspect-ratio: 4 / 3; border-radius: 10px; object-fit: cover; background: var(--xam-nhat); }
+.mr-combo-anh__nut { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+
+/* ---------- Kho ---------- */
+.mr-kho-nhap { display: grid; grid-template-columns: 1fr 1fr auto; gap: 10px; align-items: end; }
+.mr-kho-nhap .mr-nhan { margin-top: 0; }
+.mr-kho-loc { display: flex; align-items: center; gap: 10px; margin: 18px 0 10px; font-size: .875rem; font-weight: 600; }
+.mr-bang-khung { max-height: 300px; overflow: auto; border: 1px solid var(--vien); border-radius: 12px; }
+.mr-bang { width: 100%; border-collapse: collapse; font-size: .9375rem; }
+.mr-bang th { position: sticky; top: 0; padding: 10px 12px; background: #f4f5fa; color: var(--chu-phu); font-size: .75rem; letter-spacing: .02em; text-align: left; text-transform: uppercase; }
+.mr-bang td { padding: 10px 12px; border-top: 1px solid var(--vien); }
+.mr-bang__phai { text-align: right !important; }
+.mr-bang td.mr-bang__phai { font-weight: 800; color: var(--navy); }
+.mr-bang__xoa { border: 0; background: none; color: var(--do); cursor: pointer; font-weight: 700; }
+@media (max-width: 560px) { .mr-kho-nhap { grid-template-columns: 1fr; } .mr-combo-the { grid-template-columns: 64px minmax(0, 1fr); } .mr-combo-the .mr-hang-nut { grid-column: 1 / -1; flex-direction: row; } }
+
+/* ---------- Duyệt món tùy thích ---------- */
+.mr-tab { display: flex; gap: 8px; margin-bottom: 14px; }
+.mr-tab__nut { padding: 8px 16px; border: 1px solid var(--vien); border-radius: 999px; background: #fff; color: var(--navy); font-weight: 700; cursor: pointer; }
+.mr-tab__nut--dang { background: var(--navy); border-color: var(--navy); color: #fff; }
+.mr-tab__so { margin-left: 6px; padding: 0 7px; border-radius: 999px; background: #e5484d; color: #fff; font-size: .75rem; }
+.mr-duyet-the { padding: 12px 14px; margin-bottom: 10px; border: 1px solid var(--vien); border-radius: 14px; }
+.mr-duyet-the__ten { font-weight: 800; }
+.mr-duyet-the__dong { margin-top: 2px; color: var(--chu-phu); font-size: .875rem; }
+.mr-duyet-the__gia { margin-top: 4px; color: var(--navy); font-weight: 800; }
+.mr-duyet-the__nut { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.mr-duyet-the__ly-do { display: flex; gap: 8px; margin-top: 10px; }
+.mr-duyet-the__ly-do .mr-o { flex: 1; }
+.mr-trong { padding: 18px 4px; color: var(--chu-phu); text-align: center; }

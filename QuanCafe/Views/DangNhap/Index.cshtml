@@ -1,0 +1,90 @@
+@model QuanCafe.ViewModels.DangNhapViewModel
+@using QuanCafe.Helpers
+@{
+    // Trang đăng nhập dùng layout riêng, không dính tới giao diện của khách.
+    Layout = null;
+
+    var laAdmin = Model.VaiTro == VaiTro.Admin;
+    var tieuDe = laAdmin ? "Đăng nhập quản lý" : "Đăng nhập nhân viên";
+    var moTa = laAdmin
+        ? "Dành cho quản lý quán: thực đơn, combo, quảng cáo, kho và doanh thu."
+        : "Dành cho nhân viên quán: nhận đơn, chuẩn bị món và hỗ trợ khách tại bàn.";
+    var nhanVaiTro = laAdmin ? "Quản lý" : "Nhân viên";
+    var duongDanDangNhap = laAdmin ? "/QuanLy/DangNhap" : "/NhanVien/DangNhap";
+    var duongDanKhac = (laAdmin ? "/NhanVien/DangNhap" : "/QuanLy/DangNhap")
+        + (string.IsNullOrEmpty(Model.ReturnUrl) ? "" : "?returnUrl=" + Uri.EscapeDataString(Model.ReturnUrl));
+    var cauKhac = laAdmin ? "Bạn là nhân viên?" : "Bạn là quản lý?";
+}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>@tieuDe - binhminh</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@@400;500;600;700;800&amp;display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="~/css/dang-nhap.css" asp-append-version="true" />
+</head>
+<body class="dn-nen @(laAdmin ? "dn-nen--quan-ly" : "dn-nen--nhan-vien")">
+    <div class="dn-mat-troi" aria-hidden="true"></div>
+
+    <main class="dn-khung">
+        <section class="dn-the" aria-labelledby="dn-tieu-de">
+            <div class="dn-logo">
+                <svg viewBox="0 0 32 32" aria-hidden="true" class="dn-logo__icon">
+                    <path d="M6 22a10 10 0 0 1 20 0z" fill="#F6B26B" />
+                    <path d="M16 5v3M6.5 9l2 2M25.5 9l-2 2M3 13h3M26 13h3" fill="none" stroke="#1B2150" stroke-width="2.2" stroke-linecap="round" />
+                </svg>
+                <span>binhminh</span>
+                <span class="dn-nhan">@nhanVaiTro</span>
+            </div>
+
+            <h1 class="dn-tieu-de" id="dn-tieu-de">@tieuDe</h1>
+            <p class="dn-mo-ta">@moTa</p>
+
+            @if (!string.IsNullOrEmpty(Model.Loi))
+            {
+                <div class="dn-loi" role="alert">@Model.Loi</div>
+            }
+
+            <form method="post" action="@duongDanDangNhap" class="dn-form" autocomplete="on">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="ReturnUrl" value="@Model.ReturnUrl" />
+
+                <label class="dn-nhan-truong" for="dn-ten">Tên đăng nhập</label>
+                <input class="dn-o" id="dn-ten" name="TenDangNhap" type="text" value="@Model.TenDangNhap"
+                       maxlength="50" autocomplete="username" autocapitalize="off" spellcheck="false" required autofocus
+                       placeholder="@(laAdmin ? "ADMIN" : "Tên đăng nhập nhân viên")" />
+
+                <label class="dn-nhan-truong" for="dn-mat-khau">Mật khẩu</label>
+                <div class="dn-o-bao">
+                    <input class="dn-o" id="dn-mat-khau" name="MatKhau" type="password"
+                           maxlength="100" autocomplete="current-password" required placeholder="Nhập mật khẩu" />
+                    <button type="button" class="dn-hien" id="dn-hien" aria-label="Hiện hoặc ẩn mật khẩu" aria-pressed="false">Hiện</button>
+                </div>
+
+                <button type="submit" class="dn-nut">Đăng nhập</button>
+            </form>
+
+            <p class="dn-chan">@cauKhac <a href="@duongDanKhac">Đăng nhập tại đây</a></p>
+        </section>
+    </main>
+
+    <script>
+        (function () {
+            var o = document.getElementById('dn-mat-khau');
+            var nut = document.getElementById('dn-hien');
+            if (!o || !nut) return;
+            nut.addEventListener('click', function () {
+                var dangAn = o.type === 'password';
+                o.type = dangAn ? 'text' : 'password';
+                nut.textContent = dangAn ? 'Ẩn' : 'Hiện';
+                nut.setAttribute('aria-pressed', dangAn ? 'true' : 'false');
+                o.focus();
+            });
+        })();
+    </script>
+</body>
+</html>

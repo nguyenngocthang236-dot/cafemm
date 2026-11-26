@@ -1,0 +1,159 @@
+@* Các cửa sổ (modal) của 4 mục mới trong "Các tác vụ khác": Quảng cáo, Combo, Kho, Duyệt món tùy thích.
+   Mã xử lý: wwwroot/js/quan-ly-mo-rong.js · Kiểu dáng: wwwroot/css/quan-ly-mo-rong.css *@
+
+<!-- ========== MODAL: Quảng cáo ========== -->
+<div class="modal-nen" id="modal-qc" hidden>
+    <div class="modal modal--rong" role="dialog" aria-modal="true" aria-labelledby="modal-qc-tieu-de">
+        <div class="modal__dau">
+            <h2 id="modal-qc-tieu-de">Quảng cáo</h2>
+            <button type="button" class="modal__dong" data-dong="modal-qc" aria-label="Đóng">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+            </button>
+        </div>
+        <div class="modal__than">
+            <p class="mr-goi-y">Quảng cáo hiện thành một thẻ nhỏ ở góc dưới màn hình thực đơn của khách (có nút X để khách đóng lại). Khách bấm vào ảnh sẽ mở đường dẫn bên dưới. Nếu không có quảng cáo, giao diện khách giữ nguyên như cũ.</p>
+
+            <div class="mr-qc-xem" id="qc-vung" tabindex="0" role="button" aria-label="Chọn ảnh quảng cáo">
+                <img id="qc-xem-truoc" alt="Ảnh quảng cáo" hidden />
+                <div class="mr-qc-xem__trong" id="qc-trong">Bấm để chọn ảnh quảng cáo<br /><small>JPG, PNG, WEBP · tối đa 5MB · nên dùng ảnh ngang, tỉ lệ 16:9 hoặc 16:5 đều đẹp</small></div>
+            </div>
+            <input type="file" id="qc-file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" hidden />
+
+            <label class="mr-nhan" for="qc-link">Đường dẫn khi khách bấm vào quảng cáo</label>
+            <input class="mr-o" id="qc-link" type="text" maxlength="500" placeholder="https://facebook.com/quan-cua-ban" autocomplete="off" />
+
+            <p class="mr-loi" id="qc-loi" hidden></p>
+            <div class="modal__chan">
+                <button type="button" class="nut-chan nut-chan--phu" id="qc-go" hidden>Gỡ quảng cáo</button>
+                <div class="modal__chan-phai">
+                    <button type="button" class="nut-chan nut-chan--vien" data-dong="modal-qc">Đóng</button>
+                    <button type="button" class="nut-chan nut-chan--chinh" id="qc-luu">Lưu quảng cáo</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ========== MODAL: Combo ========== -->
+<div class="modal-nen" id="modal-combo" hidden>
+    <div class="modal modal--rong" role="dialog" aria-modal="true" aria-labelledby="modal-combo-tieu-de">
+        <div class="modal__dau">
+            <h2 id="modal-combo-tieu-de">Combo</h2>
+            <button type="button" class="modal__dong" data-dong="modal-combo" aria-label="Đóng">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+            </button>
+        </div>
+
+        <!-- Danh sách combo -->
+        <div class="modal__than" id="combo-ds-khung">
+            <p class="mr-goi-y">Gộp nhiều món thành một combo với giá do bạn tự đặt. Combo hiện ở trang khách, dưới phần tự tạo công thức và trên phần thực đơn.</p>
+            <div id="combo-ds"></div>
+            <div class="modal__chan">
+                <div class="modal__chan-phai">
+                    <button type="button" class="nut-chan nut-chan--vien" data-dong="modal-combo">Đóng</button>
+                    <button type="button" class="nut-chan nut-chan--chinh" id="combo-them">Thêm combo</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Form thêm / sửa combo -->
+        <div class="modal__than" id="combo-form-khung" hidden>
+            <label class="mr-nhan" for="combo-ten">Tên combo</label>
+            <input class="mr-o" id="combo-ten" type="text" maxlength="100" placeholder="Ví dụ: Combo sáng no nê" autocomplete="off" />
+
+            <label class="mr-nhan" for="combo-mota">Mô tả (không bắt buộc)</label>
+            <input class="mr-o" id="combo-mota" type="text" maxlength="300" autocomplete="off" />
+
+            <label class="mr-nhan" for="combo-gia">Giá combo (đồng)</label>
+            <input class="mr-o" id="combo-gia" type="text" inputmode="numeric" placeholder="0" autocomplete="off" data-tien />
+            <p class="mr-ghi-chu" id="combo-tinh-tien"></p>
+
+            <label class="mr-nhan">Chọn món trong combo</label>
+            <div class="mr-ds-mon" id="combo-ds-mon"></div>
+
+            <label class="mr-nhan">Ảnh combo (không bắt buộc)</label>
+            <div class="mr-combo-anh">
+                <img id="combo-xem-truoc" alt="Ảnh combo" hidden />
+                <div class="mr-combo-anh__nut">
+                    <button type="button" class="nut-chan nut-chan--vien" id="combo-chon-anh">Chọn ảnh</button>
+                    <button type="button" class="nut-chan nut-chan--phu" id="combo-bo-anh" hidden>Bỏ ảnh</button>
+                </div>
+            </div>
+            <input type="file" id="combo-file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" hidden />
+
+            <label class="mr-tick"><input type="checkbox" id="combo-hoat-dong" checked /> Đang bán (khách nhìn thấy và đặt được)</label>
+
+            <p class="mr-loi" id="combo-loi" hidden></p>
+            <div class="modal__chan">
+                <div class="modal__chan-phai">
+                    <button type="button" class="nut-chan nut-chan--vien" id="combo-huy">Quay lại</button>
+                    <button type="button" class="nut-chan nut-chan--chinh" id="combo-luu">Lưu combo</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ========== MODAL: Kho (sổ tiền cắt ca) ========== -->
+<div class="modal-nen" id="modal-so-quy" hidden>
+    <div class="modal modal--rong" role="dialog" aria-modal="true" aria-labelledby="modal-so-quy-tieu-de">
+        <div class="modal__dau">
+            <h2 id="modal-so-quy-tieu-de">Kho · tiền cắt ca</h2>
+            <button type="button" class="modal__dong" data-dong="modal-so-quy" aria-label="Đóng">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+            </button>
+        </div>
+        <div class="modal__than">
+            <p class="mr-goi-y">Khi cắt ca, nhân viên nhập số tiền hiện có ở quán. Giờ và ngày được ghi tự động.</p>
+
+            <div class="mr-kho-nhap">
+                <div>
+                    <label class="mr-nhan" for="sq-tien">Số tiền (đồng)</label>
+                    <input class="mr-o" id="sq-tien" type="text" inputmode="numeric" placeholder="Ví dụ: 1.500.000" autocomplete="off" data-tien />
+                </div>
+                <div>
+                    <label class="mr-nhan" for="sq-ghi-chu">Ghi chú (không bắt buộc)</label>
+                    <input class="mr-o" id="sq-ghi-chu" type="text" maxlength="255" placeholder="Ví dụ: Ca sáng - Lan" autocomplete="off" />
+                </div>
+                <button type="button" class="nut-chan nut-chan--chinh" id="sq-luu">Ghi vào kho</button>
+            </div>
+            <p class="mr-loi" id="sq-loi" hidden></p>
+
+            <div class="mr-kho-loc">
+                <label for="sq-loc-ngay">Xem theo ngày</label>
+                <input type="date" class="mr-o mr-o--nho" id="sq-loc-ngay" />
+                <button type="button" class="nut-chan nut-chan--vien" id="sq-loc-tat-ca">Tất cả</button>
+            </div>
+
+            <div class="mr-bang-khung">
+                <table class="mr-bang">
+                    <thead>
+                        <tr><th class="mr-bang__phai">Tiền</th><th>Giờ</th><th>Ngày</th><th>Note</th><th></th></tr>
+                    </thead>
+                    <tbody id="sq-bang"></tbody>
+                </table>
+            </div>
+            <p class="mr-ghi-chu" id="sq-trong" hidden>Chưa có dòng nào.</p>
+        </div>
+    </div>
+</div>
+
+<!-- ========== MODAL: Duyệt món tùy thích ========== -->
+<div class="modal-nen" id="modal-duyet" hidden>
+    <div class="modal modal--rong" role="dialog" aria-modal="true" aria-labelledby="modal-duyet-tieu-de">
+        <div class="modal__dau">
+            <h2 id="modal-duyet-tieu-de">Duyệt món tùy thích</h2>
+            <button type="button" class="modal__dong" data-dong="modal-duyet" aria-label="Đóng">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+            </button>
+        </div>
+        <div class="modal__than">
+            <p class="mr-goi-y">Công thức do khách tạo và gửi cho quán. Duyệt xong, món mới hiện cho mọi khách ở mục Món tùy thích (khách chấm sao từ 1 đến 5).</p>
+            <div class="mr-tab">
+                <button type="button" class="mr-tab__nut mr-tab__nut--dang" id="duyet-tab-cho">Chờ duyệt <span class="mr-tab__so" id="duyet-tab-cho-so">0</span></button>
+                <button type="button" class="mr-tab__nut" id="duyet-tab-da">Đang đăng</button>
+            </div>
+            <div id="duyet-ds"></div>
+        </div>
+    </div>
+</div>

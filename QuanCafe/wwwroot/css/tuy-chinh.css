@@ -1,0 +1,98 @@
+/* tuy-chinh.css - giao diện "Tự tạo món", dùng chung biến màu của khach.css */
+.tc-phu { color: var(--chu-nhat); margin: 4px 0 14px; }
+.tc-nhom-ds { display: grid; gap: 14px; margin-bottom: 16px; }
+.tc-nhom { background: var(--giay); border: 1px solid var(--vien); border-radius: 14px; padding: 14px; }
+.tc-nhom__ten { font-weight: 700; display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+.tc-nhom__ten small { font-weight: 500; color: var(--chu-nhat); }
+.tc-nhom__bat-buoc { color: var(--hong); font-size: .8rem; font-weight: 600; }
+.tc-lua-chon { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.tc-chip { border: 1.5px solid var(--vien); background: var(--giay); border-radius: 999px; padding: 7px 14px; cursor: pointer; font-size: .95rem; }
+.tc-chip[aria-pressed="true"] { border-color: var(--tim); background: #ecebf8; font-weight: 600; }
+.tc-chip small { color: var(--hong); margin-left: 4px; }
+.tc-topping { display: inline-flex; align-items: center; gap: 6px; border: 1.5px solid var(--vien); border-radius: 999px; padding: 4px 6px 4px 14px; background: var(--giay); }
+.tc-topping[data-co="1"] { border-color: var(--tim); background: #ecebf8; }
+.tc-topping button { width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--vien); background: var(--giay); cursor: pointer; line-height: 1; }
+.tc-topping button:disabled { opacity: .4; cursor: not-allowed; }
+.tc-topping__sl { min-width: 16px; text-align: center; font-weight: 600; }
+.tc-tom-tat { display: flex; justify-content: space-between; gap: 12px; align-items: center; background: var(--giay); border: 1px solid var(--vien); border-radius: 14px; padding: 14px; margin-bottom: 14px; }
+.tc-tom-tat__mo-ta { color: var(--chu-nhat); font-size: .92rem; }
+.tc-tom-tat__gia { color: var(--hong); font-weight: 800; font-size: 1.35rem; white-space: nowrap; }
+.tc-luu { margin-top: 16px; background: var(--giay); border: 1px solid var(--vien); border-radius: 14px; padding: 12px 14px; }
+.tc-luu summary { cursor: pointer; font-weight: 600; }
+.tc-luu label { display: block; margin-top: 10px; font-size: .9rem; }
+.tc-luu input[type="text"] { width: 100%; padding: 9px 12px; border: 1px solid var(--vien); border-radius: 10px; }
+.tc-check { display: flex !important; gap: 8px; align-items: center; }
+.tc-luu .nut { margin-top: 12px; }
+.nut--vien { border: 1.5px solid var(--tim); background: transparent; color: var(--tim); border-radius: 999px; padding: 9px 18px; cursor: pointer; font-weight: 600; }
+.tc-lien-ket { margin-top: 18px; text-align: center; color: var(--chu-nhat); }
+.tc-the { background: var(--giay); border: 1px solid var(--vien); border-radius: 14px; padding: 12px 14px; margin-bottom: 10px; display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
+.tc-the__ten { font-weight: 700; }
+.tc-the__mo-ta { color: var(--chu-nhat); font-size: .9rem; }
+.tc-the__phai { text-align: right; display: grid; gap: 6px; justify-items: end; }
+.tc-the__gia { color: var(--hong); font-weight: 700; }
+.tc-the__nut { border: 0; background: none; color: var(--tim); cursor: pointer; font-weight: 600; padding: 2px 0; }
+.tc-the__nut--xoa { color: var(--hong); }
+.tc-mon-tuy-chinh { display: block; margin-top: 10px; text-align: center; }
+
+/* Banner trên thực đơn và nút trên thanh đầu trang */
+.tc-banner { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin: 0 0 18px; padding: 16px 18px; border-radius: 16px; background: linear-gradient(120deg, #ffc233, #ff8a4c); color: #1b2142; text-decoration: none; box-shadow: 0 6px 18px rgba(27, 33, 66, .12); }
+.tc-banner__chu { display: grid; gap: 2px; }
+.tc-banner__chu strong { font-size: 1.1rem; }
+.tc-banner__chu span { font-size: .9rem; opacity: .85; }
+.tc-banner__nut { background: #1b2142; color: #fff; border-radius: 999px; padding: 9px 18px; font-weight: 700; white-space: nowrap; }
+.tc-nut-header { margin-left: auto; margin-right: 10px; padding: 7px 14px; border-radius: 999px; background: #ffc233; color: #1b2142; font-weight: 700; text-decoration: none; font-size: .9rem; white-space: nowrap; }
+@media (max-width: 520px) { .tc-banner { flex-direction: column; align-items: flex-start; } }
+
+/* ---------- Công thức tham khảo + Món tùy thích ---------- */
+.tc-tieu-de-phu { margin: 22px 0 8px; font-size: 1.15rem; }
+.tc-the--bam { cursor: pointer; transition: box-shadow .15s ease, border-color .15s ease; }
+.tc-the--bam:hover,
+.tc-the--bam:focus-visible { border-color: var(--tim); box-shadow: 0 4px 14px rgba(27, 33, 66, .1); outline: none; }
+.tc-the__nut--phu { color: var(--chu-nhat); }
+.tc-the__mo-ta--loi { color: #b23a52; font-weight: 600; }
+
+/* Nhãn trạng thái duyệt của công thức */
+.tc-nhan {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 1px 9px;
+  border: 1px solid var(--vien);
+  border-radius: 999px;
+  background: var(--suong);
+  color: var(--chu-nhat);
+  font-size: .75rem;
+  font-weight: 700;
+  vertical-align: middle;
+}
+.tc-nhan--choduyet { background: #fff3db; border-color: #f1d6a0; color: #8c5a00; }
+.tc-nhan--daduyet { background: #e3f6ec; border-color: #b8e3cc; color: #1d7a4d; }
+.tc-nhan--tuchoi { background: #fbe7ea; border-color: #f0bcc6; color: #b23a52; }
+
+/* Chấm sao 1-5 */
+.tc-sao-hang { display: flex; align-items: center; flex-wrap: wrap; gap: 2px; margin-top: 6px; }
+.tc-sao { padding: 0 2px; border: 0; background: none; color: #d9dbe8; font-size: 1.5rem; line-height: 1; cursor: pointer; transition: transform .1s ease; }
+.tc-sao:hover:not(:disabled) { transform: scale(1.15); }
+.tc-sao:disabled { cursor: default; }
+.tc-sao--bat { color: #ffb300; }
+.tc-sao-nhan { margin-left: 8px; color: var(--chu-nhat); font-size: .875rem; font-weight: 600; }
+
+/* Hộp hỏi lại "Bạn có chắc chắn?" */
+.tc-xn {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(27, 33, 66, .55);
+}
+.tc-xn__hop {
+  width: min(420px, 100%);
+  padding: 22px;
+  border-radius: 20px;
+  background: var(--giay);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, .25);
+}
+.tc-xn__nd { margin: 0 0 18px; font-size: 1.0625rem; font-weight: 600; line-height: 1.5; }
+.tc-xn__nut { display: flex; justify-content: flex-end; gap: 10px; }
+.tc-the__nut { white-space: nowrap; }

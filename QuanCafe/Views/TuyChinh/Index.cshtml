@@ -1,0 +1,63 @@
+@model List<Sanpham>
+@using QuanCafe.Helpers
+@{
+    ViewData["Title"] = "Tự tạo công thức đồ uống ngon";
+    Layout = "_KhachLayout";
+
+    // Gom món nền theo loại giống hệt trang Thực đơn (Cà phê, Trà, Sinh tố, Trà sữa, Matcha...)
+    var nhoms = LoaiMon.Nhom(Model, s => s.Loai);
+}
+
+<a class="quay-lai" asp-controller="Menu" asp-action="Index">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+    Thực đơn
+</a>
+
+<h1 class="tieu-de-trang">Tự tạo công thức đồ uống ngon</h1>
+<p class="tc-phu">Bước 1: chọn món nền. Bước 2: chọn size, đường, đá, sữa, topping. Bước 3: thêm vào giỏ hàng hoặc gửi công thức cho quán duyệt.</p>
+
+<p class="tc-lien-ket" style="margin:0 0 14px;text-align:left">
+    <a asp-action="CongThuc">Công thức tham khảo và Món tùy thích</a>
+</p>
+
+@if (Model.Count == 0)
+{
+    <div class="trong"><p>Hiện chưa có món nền nào còn hàng.</p></div>
+}
+else
+{
+    if (nhoms.Count > 1)
+    {
+        <nav class="loai-nav" aria-label="Chọn loại đồ uống">
+            @foreach (var nhomNav in nhoms)
+            {
+                <a class="loai-nav__nut" href="#@nhomNav.Id">@nhomNav.Ten <span class="loai-nav__dem">@nhomNav.Mons.Count</span></a>
+            }
+        </nav>
+    }
+
+    foreach (var nhom in nhoms)
+    {
+        <section class="nhom-mon" id="@nhom.Id" aria-labelledby="@(nhom.Id)-ten">
+            <div class="nhom-mon__dau">
+                <h3 class="nhom-mon__ten" id="@(nhom.Id)-ten">@nhom.Ten</h3>
+                <span class="nhom-mon__dem">@nhom.Mons.Count món</span>
+            </div>
+
+            <ul class="luoi-mon">
+                @foreach (var sp in nhom.Mons)
+                {
+                    <li>
+                        <a class="mon" asp-action="Tao" asp-route-id="@sp.Idsanpham">
+                            <span class="mon__anh vom">
+                                <img src="@Url.Content(sp.Hinhanh.DuongDanAnh())" alt="@sp.Tensanpham" loading="lazy" />
+                            </span>
+                            <span class="mon__ten">@sp.Tensanpham</span>
+                            <span class="mon__gia">Từ @sp.Gia.Tien()</span>
+                        </a>
+                    </li>
+                }
+            </ul>
+        </section>
+    }
+}

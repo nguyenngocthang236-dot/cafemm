@@ -1,0 +1,39 @@
+/* =========================================================
+   phan-quyen.css — Điều chỉnh bố cục Dashboard theo vai trò đăng nhập.
+   Chỉ THÊM các lớp mới; không đụng tới dashboard.css nên giao diện của Nhân viên giữ nguyên như cũ.
+   ========================================================= */
+
+/* ---- Quản lý (ADMIN): không có cột "Quản lý đơn hàng" -> thẻ "Các tác vụ khác" ra giữa, rộng hơn, xếp 2 cột ---- */
+.dh-luoi--chi-tac-vu {
+  grid-template-columns: minmax(0, 780px);
+  justify-content: center;
+}
+.dh-luoi--chi-tac-vu .the-tac-vu__ds {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+/* Số nút lẻ thì nút cuối kéo dài hết hàng cho cân đối */
+.dh-luoi--chi-tac-vu .the-tac-vu__ds > :last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+@media (max-width: 640px) {
+  .dh-luoi--chi-tac-vu .the-tac-vu__ds { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ---- Nhân viên: "Kiểm tra kho hàng" chỉ xem -> bỏ cột nút +/−, giữ ba cột còn lại ---- */
+.kho-dong--chi-xem {
+  grid-template-columns: 44px minmax(0, 1fr) 150px;
+}
+
+/* Cài đặt tài khoản: cùng màu và bố cục với hộp thoại hiện có. */
+.tk-khung { margin-top: 18px; }
+.tk-form[hidden], #tk-menu[hidden] { display: none !important; }
+.tk-form { display: grid; gap: 12px; padding: 15px; border: 1px solid #e0e3ef; border-radius: 12px; background: #f6f7fb; }
+.tk-form h4 { margin: 0; font-size: 16px; }
+.tk-form label { display: grid; gap: 6px; font-size: 14px; font-weight: 600; }
+.tk-form input, .tk-form select { width: 100%; min-width: 0; box-sizing: border-box; border: 1px solid #d6dbea; border-radius: 8px; background: white; color: #1b2150; padding: 10px 12px; font: inherit; font-weight: 400; }
+.tk-form input:focus, .tk-form select:focus { outline: 2px solid #654899; outline-offset: 1px; }
+.tk-nut { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+.tk-ket-qua { margin: 0; font-size: 14px; color: #147247; }
+.tk-ket-qua:empty { display: none; }
+.tk-ket-qua[data-loi="true"] { color: #b42318; }
+.tk-form button:disabled { opacity: .6; cursor: wait; }

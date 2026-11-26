@@ -1,0 +1,27 @@
+@{
+    ViewData["Title"] = "Công thức tham khảo";
+    Layout = "_KhachLayout";
+}
+@section Styles { <link rel="stylesheet" href="~/css/tuy-chinh.css" asp-append-version="true" /> }
+
+<section data-tc="cong-thuc" data-url-tao="@Url.Action("Tao", "TuyChinh")" data-url-gio="@Url.Action("Index", "GioHang")"
+         data-url-dem="@Url.Action("Dem", "GioHang")">
+    <a class="quay-lai" asp-controller="Menu" asp-action="Index">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+        Thực đơn
+    </a>
+    <h1 class="tieu-de-trang">Công thức tham khảo</h1>
+    <p class="tc-phu">Bấm vào một công thức để thêm vào giỏ hàng (quán sẽ hỏi lại cho chắc chắn).</p>
+    <div class="canh-bao" data-tc-loi role="alert" hidden></div>
+
+    <h2 class="muc__ten tc-tieu-de-phu">Công thức của tôi</h2>
+    <div data-tc-ds><p class="tc-phu">Đang tải...</p></div>
+
+    <h2 class="muc__ten tc-tieu-de-phu">Món tùy thích</h2>
+    <p class="tc-phu">Các món do khách tự tạo và đã được quán duyệt. Bạn có thể chấm sao từ 1 đến 5 cho món mình thích.</p>
+    <div data-tc-mon-tuy-thich><p class="tc-phu">Đang tải...</p></div>
+
+    <p class="tc-lien-ket"><a asp-action="Index">Tự tạo công thức mới</a> · <a asp-controller="GioHang" asp-action="Index">Xem giỏ hàng</a></p>
+</section>
+
+@section Scripts { <script src="~/js/tuy-chinh.js" asp-append-version="true"></script> }

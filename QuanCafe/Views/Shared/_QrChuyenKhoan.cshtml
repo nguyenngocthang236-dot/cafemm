@@ -1,0 +1,34 @@
+@* Hiện ảnh mã QR của quán khi khách chọn "Chuyển khoản" trong ô chọn hình thức thanh toán (select name="hinhThuc").
+   Ảnh do quản lý tải lên ở Dashboard -> Các tác vụ khác -> "Ảnh mã QR". Đặt partial này NGAY SAU form thanh toán. *@
+@using Microsoft.AspNetCore.Hosting
+@using QuanCafe.Helpers
+@inject IWebHostEnvironment Env
+@{
+    var urlQr = QrThanhToan.Url(Env);
+}
+
+<div id="qr-chuyen-khoan" class="text-center my-3" hidden>
+    @if (urlQr != null)
+    {
+        <p>Quét mã QR bên dưới để chuyển khoản:</p>
+        @* Khung vuông: ảnh QR to / dài đến đâu cũng thu vừa khung *@
+        <div style="position:relative;width:min(100%,320px);aspect-ratio:1/1;margin:0 auto;border:1px solid #dde1ee;border-radius:12px;background:#fff;overflow:hidden">
+            <img src="@urlQr" alt="Ảnh mã QR chuyển khoản" style="position:absolute;inset:8px;width:calc(100% - 16px);height:calc(100% - 16px);object-fit:contain" />
+        </div>
+    }
+    else
+    {
+        <p class="text-muted">Quán chưa cập nhật ảnh mã QR. Vui lòng nhờ nhân viên hỗ trợ.</p>
+    }
+</div>
+
+<script>
+    (function () {
+        var chon = document.querySelector('select[name="hinhThuc"]');
+        var khung = document.getElementById('qr-chuyen-khoan');
+        if (!chon || !khung) return;
+        function capNhat() { khung.hidden = chon.value !== 'chuyenkhoan'; }
+        chon.addEventListener('change', capNhat);
+        capNhat();
+    })();
+</script>

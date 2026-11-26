@@ -1,0 +1,109 @@
+/* =========================================================
+   qr-thanh-toan.css — Ảnh mã QR thanh toán (Dashboard quản lý)
+   - Modal "Ảnh mã QR": quản lý tải lên ảnh QR tài khoản ngân hàng của quán
+   - Modal "Thanh toán chuyển khoản": hiện ảnh QR khi chọn Chuyển khoản
+   Dùng lại các class .modal-nen / .modal / .nut-chan... của dashboard.css.
+   ========================================================= */
+
+/* Đảm bảo thuộc tính hidden luôn ẩn được phần tử (kể cả khi class đặt display khác) */
+#modal-qr-anh [hidden],
+#modal-qr-thanh-toan [hidden] { display: none !important; }
+
+.modal--qr { width: min(480px, 100%); }
+
+/* ---------- Modal tải ảnh QR ---------- */
+.qr-goi-y {
+  margin: 0 0 16px;
+  color: var(--chu-phu);
+  font-size: .875rem;
+  line-height: 1.55;
+}
+.qr-vung {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  max-width: 320px;
+  aspect-ratio: 1;
+  margin: 0 auto;
+  border: 2px dashed var(--vien);
+  border-radius: var(--goc-vua);
+  background: var(--xam-nhat);
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color .15s ease, background-color .15s ease;
+}
+.qr-vung:hover,
+.qr-vung--dang-keo { border-color: var(--tim); background: #F4F1FB; }
+.qr-vung img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #fff; }
+.qr-vung__trong { padding: 16px; text-align: center; color: var(--chu-phu); }
+.qr-vung__trong svg { width: 34px; height: 34px; margin-bottom: 8px; color: var(--tim); }
+.qr-vung__trong p { margin: 0; font-size: .8125rem; line-height: 1.5; }
+.qr-vung__bam { color: var(--tim); font-weight: 700; text-decoration: underline; }
+.qr-vung__ghi-chu { margin-top: 4px !important; color: #9499B5; font-size: .75rem !important; }
+
+.qr-loi {
+  margin: 12px 0 0;
+  text-align: center;
+  color: var(--do);
+  font-size: .8125rem;
+  font-weight: 600;
+}
+.qr-trang-thai {
+  margin: 12px 0 0;
+  text-align: center;
+  color: var(--chu-phu);
+  font-size: .8125rem;
+}
+
+/* ---------- Modal thanh toán chuyển khoản ---------- */
+.qr-tt__thong-tin {
+  margin: 0;
+  text-align: center;
+  color: var(--chu-phu);
+  font-size: .875rem;
+  font-weight: 700;
+}
+.qr-tt__tien {
+  margin: 2px 0 14px;
+  text-align: center;
+  color: var(--navy);
+  font-size: 1.75rem;
+  font-weight: 800;
+}
+/* Khung QR luôn là HÌNH VUÔNG: ảnh QR dài hay to đến đâu cũng thu vừa khung (object-fit: contain), không tràn cửa sổ. */
+.qr-tt__khung {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(100%, 340px);
+  aspect-ratio: 1 / 1;
+  margin: 0 auto;
+  border: 1px solid var(--vien);
+  border-radius: var(--goc-vua);
+  background: #fff;
+  overflow: hidden;
+}
+/* Ảnh đặt tuyệt đối để luôn lấy đúng kích thước khung (kể cả ảnh QR rất dài), thu nhỏ vừa khung chứ không bị cắt */
+.qr-tt__khung img {
+  position: absolute;
+  inset: 10px;
+  display: block;
+  width: calc(100% - 20px);
+  height: calc(100% - 20px);
+  object-fit: contain;
+}
+.qr-tt__chua-co {
+  margin: 0;
+  padding: 8px;
+  text-align: center;
+  color: var(--chu-phu);
+  font-size: .875rem;
+  line-height: 1.55;
+}
+.qr-tt__ghi-chu {
+  margin: 12px 0 0;
+  text-align: center;
+  color: var(--chu-phu);
+  font-size: .8125rem;
+}

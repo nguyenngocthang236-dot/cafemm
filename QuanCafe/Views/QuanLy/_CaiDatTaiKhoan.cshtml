@@ -1,0 +1,46 @@
+@using QuanCafe.Helpers
+@{
+    var laAdmin = User.IsInRole(VaiTro.Admin);
+}
+<section class="tk-khung">
+    <h3>Quản lý tài khoản</h3>
+    <div class="tb-danh-sach" id="tk-menu">
+        @if (laAdmin)
+        {
+            <button type="button" class="tb-muc" data-tk-mo="tao">Tạo tài khoản cho nhân viên</button>
+            <button type="button" class="tb-muc" data-tk-mo="dat-lai">Đổi mật khẩu cho nhân viên</button>
+        }
+        <button type="button" class="tb-muc" data-tk-mo="doi">@(laAdmin ? "Đổi mật khẩu cho admin" : "Đổi mật khẩu")</button>
+    </div>
+    @if (laAdmin)
+    {
+        <form class="tk-form" data-tk-form="tao" action="/api/tai-khoan/tao-nhan-vien" method="post" hidden>
+            @Html.AntiForgeryToken()
+            <h4>Tạo tài khoản cho nhân viên</h4>
+            <label>Tên đăng nhập<input name="tenDangNhap" type="text" autocomplete="off" minlength="3" maxlength="50" pattern="[A-Za-z0-9_.\-]{3,50}" required /></label>
+            <label>Mật khẩu mới<input name="matKhauMoi" type="password" autocomplete="new-password" minlength="8" maxlength="100" required /></label>
+            <label>Xác nhận mật khẩu mới<input name="xacNhan" type="password" autocomplete="new-password" minlength="8" maxlength="100" required /></label>
+            <p class="tk-ket-qua" role="status" aria-live="polite"></p>
+            <div class="tk-nut"><button type="button" class="nut-chan nut-chan--vien" data-tk-quay-lai>Quay lại</button><button type="submit" class="nut-chan nut-chan--chinh">Tạo tài khoản</button></div>
+        </form>
+        <form class="tk-form" data-tk-form="dat-lai" action="/api/tai-khoan/dat-lai-nhan-vien" method="post" hidden>
+            @Html.AntiForgeryToken()
+            <h4>Đổi mật khẩu cho nhân viên</h4>
+            <label>Chọn tài khoản nhân viên<select name="idNhanVien" id="tk-nhan-vien" required><option value="">Đang tải...</option></select></label>
+            <label>Mật khẩu hiện tại của admin<input name="matKhauCu" type="password" autocomplete="current-password" maxlength="100" required /></label>
+            <label>Mật khẩu mới của nhân viên<input name="matKhauMoi" type="password" autocomplete="new-password" minlength="8" maxlength="100" required /></label>
+            <label>Xác nhận mật khẩu mới<input name="xacNhan" type="password" autocomplete="new-password" minlength="8" maxlength="100" required /></label>
+            <p class="tk-ket-qua" role="status" aria-live="polite"></p>
+            <div class="tk-nut"><button type="button" class="nut-chan nut-chan--vien" data-tk-quay-lai>Quay lại</button><button type="submit" class="nut-chan nut-chan--chinh">Đổi mật khẩu</button></div>
+        </form>
+    }
+    <form class="tk-form" data-tk-form="doi" action="/api/tai-khoan/doi-mat-khau" method="post" hidden>
+        @Html.AntiForgeryToken()
+        <h4>@(laAdmin ? "Đổi mật khẩu cho admin" : "Đổi mật khẩu")</h4>
+        <label>Nhập mật khẩu cũ<input name="matKhauCu" type="password" autocomplete="current-password" maxlength="100" required /></label>
+        <label>Nhập mật khẩu mới<input name="matKhauMoi" type="password" autocomplete="new-password" minlength="8" maxlength="100" required /></label>
+        <label>Xác nhận mật khẩu mới<input name="xacNhan" type="password" autocomplete="new-password" minlength="8" maxlength="100" required /></label>
+        <p class="tk-ket-qua" role="status" aria-live="polite"></p>
+        <div class="tk-nut"><button type="button" class="nut-chan nut-chan--vien" data-tk-quay-lai>Quay lại</button><button type="submit" class="nut-chan nut-chan--chinh">Đổi mật khẩu</button></div>
+    </form>
+</section>

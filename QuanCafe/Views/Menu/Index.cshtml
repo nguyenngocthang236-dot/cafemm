@@ -1,0 +1,196 @@
+@model List<QuanCafe.Models.ViewModels.MonVoiSaleVm>
+@using QuanCafe.Helpers
+@using QuanCafe.Models.ViewModels
+@{
+    ViewData["Title"] = "Thực đơn";
+    Layout = "_KhachLayout";
+
+    // Quảng cáo (quản lý nhập ở "Các tác vụ khác") và combo đang bán. Không có thì không hiện gì, giao diện như cũ.
+    var quangCao = ViewBag.QuangCao as QuangCaoInfo;
+    var combos = ViewBag.Combos as List<ComboVm> ?? new List<ComboVm>();
+
+    // Gom món theo loại (Cà phê, Trà, Sinh tố, Trà sữa, Matcha...) đúng như cột "Loại" trong hệ thống.
+    var nhoms = LoaiMon.Nhom(Model);
+}
+
+@section Hero {
+    <section class="hero">
+        <div class="hero__trong">
+            <h1 class="hero__tieu-de">Chào mừng đến với quán cafe nhóm binhminh</h1>
+            <p class="hero__phu">Chọn món, thêm vào giỏ hàng rồi đặt hàng. Quán sẽ mang đồ uống đến tận bàn của bạn.</p>
+        </div>
+        <div class="hero__mat-troi" aria-hidden="true"></div>
+    </section>
+}
+
+<a class="tc-banner" asp-controller="TuyChinh" asp-action="Index">
+    <span class="tc-banner__chu">
+        <strong>Tự tạo công thức đồ uống ngon</strong>
+        <span>Chọn size, mức đường, đá, sữa, topping rồi lưu công thức cho quán</span>
+    </span>
+    <span class="tc-banner__nut">Thử ngay</span>
+</a>
+
+@if (combos.Count > 0)
+{
+    <section class="combo-muc" aria-labelledby="combo-tieu-de">
+        <div class="muc">
+            <h2 class="muc__ten" id="combo-tieu-de">Combo</h2>
+            <span class="muc__dem">@combos.Count combo</span>
+        </div>
+
+        <ul class="combo-ds">
+            @foreach (var cb in combos)
+            {
+                <li class="@(cb.ConHang ? "combo-the" : "combo-the combo-the--het")">
+                    <span class="khung-anh combo-the__anh">
+                        <img src="@Url.Content(cb.Hinhanh.DuongDanAnh())" alt="@cb.Ten" loading="lazy" />
+                        @if (cb.TietKiem > 0)
+                        {
+                            <span class="mon__sale-badge">Tiết kiệm @cb.TietKiem.Tien()</span>
+                        }
+                        @if (!cb.ConHang)
+                        {
+                            <span class="mon__het-nhan">Hết hàng</span>
+                        }
+                    </span>
+                    <div class="combo-the__noi-dung">
+                        <h3 class="combo-the__ten">@cb.Ten</h3>
+                        <p class="combo-the__mon">@cb.DanhSachMon</p>
+                        @if (!string.IsNullOrWhiteSpace(cb.MoTa))
+                        {
+                            <p class="combo-the__mo-ta">@cb.MoTa</p>
+                        }
+                        <div class="combo-the__duoi">
+                            <span class="combo-the__gia">@cb.Gia.Tien()</span>
+                            @if (cb.TietKiem > 0)
+                            {
+                                <span class="combo-the__gia-goc">@cb.GiaGoc.Tien()</span>
+                            }
+                            <button type="button" class="nut nut--chinh combo-the__nut" data-them-combo="@cb.Id"
+                                    disabled="@(cb.ConHang ? null : "disabled")">
+                                @(cb.ConHang ? "Thêm vào giỏ" : "Hết hàng")
+                            </button>
+                        </div>
+                    </div>
+                </li>
+            }
+        </ul>
+    </section>
+}
+
+<div class="muc">
+    <h2 class="muc__ten">Thực đơn</h2>
+    <span class="muc__dem">@Model.Count món</span>
+</div>
+<p style="margin:0 0 12px"><a href="@Url.Action("CongThuc", "TuyChinh")">Công thức tham khảo và Món tùy thích</a></p>
+
+@if (Model.Count == 0)
+{
+    <div class="trong">
+        <p>Thực đơn đang được cập nhật. Bạn vui lòng quay lại sau ít phút.</p>
+    </div>
+}
+else
+{
+    // Hàng nút nhảy nhanh tới từng loại (chỉ hiện khi có từ 2 loại trở lên)
+    if (nhoms.Count > 1)
+    {
+        <nav class="loai-nav" aria-label="Chọn loại đồ uống">
+            @foreach (var nhomNav in nhoms)
+            {
+                <a class="loai-nav__nut" href="#@nhomNav.Id">@nhomNav.Ten <span class="loai-nav__dem">@nhomNav.Mons.Count</span></a>
+            }
+        </nav>
+    }
+
+    foreach (var nhom in nhoms)
+    {
+        <section class="nhom-mon" id="@nhom.Id" aria-labelledby="@(nhom.Id)-ten">
+            <div class="nhom-mon__dau">
+                <h3 class="nhom-mon__ten" id="@(nhom.Id)-ten">@nhom.Ten</h3>
+                <span class="nhom-mon__dem">@nhom.Mons.Count món</span>
+            </div>
+
+            <ul class="luoi-mon">
+                @foreach (var item in nhom.Mons)
+                {
+                    var sp = item.Mon;
+
+                    // Hết hàng (tồn kho = 0): hiện mờ, có nhãn "Hết hàng", không bấm vào được
+                    if (sp.Soluongton <= 0)
+                    {
+                        <li>
+                            <div class="mon mon--het" aria-disabled="true">
+                                <span class="mon__anh vom">
+                                    <span class="mon__het-nhan">Hết hàng</span>
+                                    <img src="@Url.Content(sp.Hinhanh.DuongDanAnh())" alt="@sp.Tensanpham" loading="lazy" />
+                                </span>
+                                <span class="mon__ten">@sp.Tensanpham</span>
+                                <span class="mon__gia">@sp.Gia.Tien()</span>
+                            </div>
+                        </li>
+                        continue;
+                    }
+
+                    <li>
+                        <a class="mon" asp-action="ChiTiet" asp-route-id="@sp.Idsanpham">
+                            <span class="mon__anh vom">
+                                @if (item.DangSale)
+                                {
+                                    <span class="mon__sale-badge">-@item.PhanTramGiam.ToString("0")%</span>
+                                }
+                                <img src="@Url.Content(sp.Hinhanh.DuongDanAnh())" alt="@sp.Tensanpham" loading="lazy" />
+                            </span>
+                            <span class="mon__ten">@sp.Tensanpham</span>
+                            @if (item.DangSale)
+                            {
+                                <span class="mon__gia-wrap">
+                                    <span class="mon__gia-goc">@sp.Gia.Tien()</span>
+                                    <span class="mon__gia mon__gia--sale">@item.GiaSale.Tien()</span>
+                                </span>
+                            }
+                            else
+                            {
+                                <span class="mon__gia">@sp.Gia.Tien()</span>
+                            }
+                            @if (sp.Soluongton <= KhoHang.SapHet)
+                            {
+                                <span class="mon__sap-het">Chỉ còn @sp.Soluongton</span>
+                            }
+                        </a>
+                    </li>
+                }
+            </ul>
+        </section>
+    }
+}
+
+@* Quảng cáo: thẻ nhỏ nổi ở góc dưới màn hình, có nút X để khách đóng (xem wwwroot/js/qc-popup.js).
+   Quản lý đổi ảnh / đường dẫn ở "Các tác vụ khác" -> "Quảng cáo"; không có quảng cáo thì không hiện gì. *@
+@if (quangCao != null)
+{
+    <aside class="qc-popup" id="qc-popup" data-qc-khoa="@quangCao.Url" aria-label="Quảng cáo" hidden>
+        <button type="button" class="qc-popup__dong" id="qc-popup-dong" aria-label="Đóng quảng cáo">
+            <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" /></svg>
+        </button>
+        @if (!string.IsNullOrEmpty(quangCao.Link))
+        {
+            <a class="qc-popup__anh" href="@quangCao.Link" target="_blank" rel="noopener noreferrer">
+                <img src="@quangCao.Url" alt="Quảng cáo" />
+            </a>
+        }
+        else
+        {
+            <div class="qc-popup__anh">
+                <img src="@quangCao.Url" alt="Quảng cáo" />
+            </div>
+        }
+        <span class="qc-popup__nhan">Quảng cáo</span>
+    </aside>
+}
+
+@section Scripts {
+    <script src="~/js/menu-khach.js" asp-append-version="true"></script>
+    <script src="~/js/qc-popup.js" asp-append-version="true"></script>
+}

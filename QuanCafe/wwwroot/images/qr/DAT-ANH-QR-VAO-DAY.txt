@@ -1,0 +1,2 @@
+Thư mục này chứa ảnh mã QR tài khoản ngân hàng của quán (file qr-thanh-toan.png / .jpg / .webp).
+Không cần đặt tay: vào Dashboard -> Các tác vụ khác -> "Ảnh mã QR" để tải ảnh lên, ứng dụng sẽ tự lưu vào đây.

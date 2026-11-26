@@ -1,0 +1,57 @@
+@model Sanpham
+@using QuanCafe.Helpers
+@{
+    ViewData["Title"] = "Tự tạo công thức - " + Model.Tensanpham;
+    Layout = "_KhachLayout";
+}
+@section Styles { <link rel="stylesheet" href="~/css/tuy-chinh.css" asp-append-version="true" /> }
+
+@if (ViewBag.Loi is string loiCauHinh)
+{
+    <a class="quay-lai" asp-controller="Menu" asp-action="ChiTiet" asp-route-id="@Model.Idsanpham">Quay lại món</a>
+    <h1 class="tieu-de-trang">Tự tạo món</h1>
+    <div class="canh-bao" role="alert">@loiCauHinh</div>
+    return;
+}
+
+<section data-tc="tao" data-id="@Model.Idsanpham" data-ton="@Model.Soluongton"
+         data-url-gio="@Url.Action("Index", "GioHang")" data-url-dem="@Url.Action("Dem", "GioHang")">
+    <a class="quay-lai" asp-controller="Menu" asp-action="ChiTiet" asp-route-id="@Model.Idsanpham">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+        @Model.Tensanpham
+    </a>
+
+    <h1 class="tieu-de-trang">Tự tạo công thức của bạn</h1>
+    <p class="tc-phu">Món nền: <strong>@Model.Tensanpham</strong> (@Model.Gia.Tien()). Chọn thêm theo ý thích, giá tự cập nhật.</p>
+
+    <div class="canh-bao" data-tc-loi role="alert" hidden></div>
+    <div data-tc-nhom class="tc-nhom-ds"><p class="tc-phu">Đang tải lựa chọn...</p></div>
+
+    <div class="tc-tom-tat">
+        <div class="tc-tom-tat__mo-ta" data-tc-mo-ta>Chưa chọn gì thêm</div>
+        <div class="tc-tom-tat__gia" data-tc-gia>@Model.Gia.Tien()</div>
+    </div>
+
+    <div class="so-luong">
+        <span class="so-luong__nhan">Số ly</span>
+        <div class="so-luong__dieu-khien" role="group" aria-label="Số ly">
+            <button type="button" class="so-luong__nut" data-tc-tru aria-label="Giảm 1">−</button>
+            <input type="text" class="so-luong__so" data-tc-sl value="1" inputmode="numeric" aria-label="Số ly" readonly />
+            <button type="button" class="so-luong__nut" data-tc-cong aria-label="Tăng 1">+</button>
+        </div>
+    </div>
+
+    <button type="button" class="nut nut--chinh nut--rong" data-tc-them disabled>Thêm vào giỏ hàng</button>
+
+    <details class="tc-luu">
+        <summary>Lưu công thức này</summary>
+        <label for="tc-ten">Tên công thức</label>
+        <input id="tc-ten" type="text" maxlength="100" data-tc-ten placeholder="Ví dụ: Cà phê sữa ít ngọt" />
+        <label class="tc-check"><input type="checkbox" data-tc-cong-khai checked /> Gửi quán duyệt để đăng ở "Món tùy thích" (khách khác chỉ thấy sau khi quán duyệt)</label>
+        <button type="button" class="nut nut--vien" data-tc-luu>Lưu công thức</button>
+    </details>
+
+    <p class="tc-lien-ket"><a asp-action="CongThuc">Công thức tham khảo và Món tùy thích</a> · <a asp-controller="GioHang" asp-action="Index">Xem giỏ hàng</a></p>
+</section>
+
+@section Scripts { <script src="~/js/tuy-chinh.js" asp-append-version="true"></script> }

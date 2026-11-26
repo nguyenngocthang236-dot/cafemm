@@ -1,0 +1,142 @@
+/* =========================================================
+   dang-nhap.css — Trang đăng nhập của Nhân viên và Quản lý
+   Cùng tông "bình minh" với Dashboard (navy -> tím -> hồng cam -> vàng cam).
+   ========================================================= */
+:root {
+  --dn-navy: #1B2150;
+  --dn-tim: #5B3F8C;
+  --dn-hong-cam: #F28C6B;
+  --dn-vang-cam: #F6B26B;
+  --dn-vien: #E3E6F0;
+  --dn-chu-phu: #6B7190;
+  --dn-do: #B23A52;
+  --dn-font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body { min-height: 100%; margin: 0; }
+
+.dn-nen {
+  position: relative;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px 16px;
+  overflow: hidden;
+  font-family: var(--dn-font);
+  color: var(--dn-navy);
+  background: linear-gradient(180deg, #25285F 0%, #4A3A82 34%, #D4547A 72%, #F6B26B 100%);
+}
+/* Lối quản lý: nghiêng sang tím đậm hơn để nhìn là biết đang ở cổng nào */
+.dn-nen--quan-ly { background: linear-gradient(180deg, #181B45 0%, #43307A 38%, #B8497F 74%, #F28C6B 100%); }
+
+.dn-mat-troi {
+  position: absolute;
+  right: -90px;
+  bottom: -150px;
+  width: 440px;
+  height: 440px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 40%, #FFE08A 0%, #FFC857 55%, rgba(255, 200, 87, .0) 72%);
+  filter: blur(1px);
+  pointer-events: none;
+}
+
+.dn-khung { position: relative; z-index: 1; width: 100%; max-width: 420px; }
+
+.dn-the {
+  background: #fff;
+  border-radius: 26px;
+  padding: 34px 32px 26px;
+  box-shadow: 0 24px 60px rgba(20, 22, 60, .35);
+}
+
+.dn-logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.15rem; }
+.dn-logo__icon { width: 34px; height: 34px; background: var(--dn-navy); border-radius: 10px; padding: 3px; }
+.dn-nhan {
+  margin-left: auto;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: .75rem;
+  font-weight: 700;
+  color: var(--dn-navy);
+  background: #FDEBCB;
+}
+.dn-nen--quan-ly .dn-nhan { background: #E8E0F6; color: var(--dn-tim); }
+
+.dn-tieu-de { margin: 22px 0 6px; font-size: 1.6rem; font-weight: 800; letter-spacing: -.01em; }
+.dn-mo-ta { margin: 0 0 20px; color: var(--dn-chu-phu); font-size: .9rem; line-height: 1.5; }
+
+.dn-loi {
+  margin: 0 0 16px;
+  padding: 11px 14px;
+  border-radius: 12px;
+  border: 1px solid #F3C2CB;
+  background: #FDF3F5;
+  color: var(--dn-do);
+  font-size: .875rem;
+  font-weight: 600;
+}
+
+.dn-form { display: grid; gap: 8px; }
+.dn-nhan-truong { margin-top: 8px; font-size: .8125rem; font-weight: 700; }
+
+.dn-o {
+  width: 100%;
+  padding: 13px 14px;
+  border: 1.5px solid var(--dn-vien);
+  border-radius: 12px;
+  background: #F9FAFD;
+  color: var(--dn-navy);
+  font: inherit;
+  font-size: .95rem;
+  outline: none;
+  transition: border-color .15s ease, box-shadow .15s ease, background .15s ease;
+}
+.dn-o:focus { border-color: var(--dn-tim); background: #fff; box-shadow: 0 0 0 4px rgba(91, 63, 140, .12); }
+
+.dn-o-bao { position: relative; }
+.dn-o-bao .dn-o { padding-right: 64px; }
+.dn-hien {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  transform: translateY(-50%);
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--dn-tim);
+  font: inherit;
+  font-size: .8125rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.dn-hien:hover { background: #F1ECF9; }
+
+.dn-nut {
+  margin-top: 16px;
+  padding: 14px 18px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--dn-navy);
+  color: #fff;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: filter .15s ease, transform .1s ease;
+}
+.dn-nen--quan-ly .dn-nut { background: linear-gradient(90deg, var(--dn-navy), var(--dn-tim)); }
+.dn-nut:hover { filter: brightness(1.18); }
+.dn-nut:active { transform: scale(.985); }
+
+.dn-chan { margin: 20px 0 0; text-align: center; font-size: .85rem; color: var(--dn-chu-phu); }
+.dn-chan a { color: var(--dn-tim); font-weight: 700; text-decoration: none; }
+.dn-chan a:hover { text-decoration: underline; }
+
+@media (max-width: 480px) {
+  .dn-the { padding: 28px 22px 22px; border-radius: 22px; }
+  .dn-tieu-de { font-size: 1.4rem; }
+}
