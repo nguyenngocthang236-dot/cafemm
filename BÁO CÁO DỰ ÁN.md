@@ -4,13 +4,6 @@
 
 *Từ nhu cầu người dùng đến User Story, Acceptance Criteria và Product Backlog*
 
-### **Thông tin chung**
-
-* **Tên dự án:** Cafe Manager – Website quản lý hoạt động quán cafe  
-* **Nhóm thực hiện:** \[Điền tên nhóm của bạn\]  
-* **Thành viên:** \[Điền tên thành viên\]  
-* **Môn học / Giảng viên:** \[Điền tên môn học và giảng viên\]  
-* **Thời gian thực hiện:** 2026
 
 ## **BƯỚC 1 – KHẢO SÁT NGƯỜI DÙNG**
 
